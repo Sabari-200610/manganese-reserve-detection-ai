@@ -9,10 +9,10 @@ RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 RESULTS_DIR = PROJECT_ROOT / "results"
 
-# Study area: Keonjhar-Sundergarh belt, Odisha, India (~50 x 50 km)
-# NOTE: Placeholder bounding box [min_lon, min_lat, max_lon, max_lat] in WGS84 (EPSG:4326).
-# Verify exact coordinates against GSI Bhukosh / deposit inventory before data export.
-STUDY_AREA_BBOX: tuple[float, float, float, float] = (85.10, 21.75, 85.60, 22.20)
+# Study area: Keonjhar-Sundergarh belt, Odisha, India
+# Bounding box [min_lon, min_lat, max_lon, max_lat] in WGS84 (EPSG:4326).
+STUDY_AREA_BBOX: tuple[float, float, float, float] = (85.0, 21.5, 85.8, 22.1)
+STUDY_AREA: tuple[float, float, float, float] = STUDY_AREA_BBOX
 
 # Coordinate reference systems
 WGS84_CRS = "EPSG:4326"
@@ -31,6 +31,11 @@ MAX_CLOUD_COVER_PCT = 10
 # Sampling and modeling constants
 NON_DEPOSIT_MIN_BUFFER_METERS = 2500  # 2-3 km buffer around known deposits
 RANDOM_STATE = 42
+RANDOM_SEED = 42
+NEG_RATIO = 1.0
+MIN_NEG_DISTANCE_KM = 3
+NEG_WINDOW_DEG = 0.4
+DEDUPE_KM = 1
 N_SPATIAL_FOLDS = 5
 
 # Prospectivity classification thresholds (Low / Medium / High)
