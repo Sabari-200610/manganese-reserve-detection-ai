@@ -1,19 +1,23 @@
-"""Build pooled India-wide manganese labels, region-matched negatives, and QA outputs."""
+"""Build pooled India-wide manganese labels (strict & all sets), negatives, and QA outputs."""
 
 import math
+import shutil
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
 import folium
+import geopandas as gpd
 import numpy as np
 import pandas as pd
 from sklearn.neighbors import BallTree
 
 from src.config import (
+    AREA_LEVEL_NAMES,
     DEDUPE_KM,
     MIN_NEG_DISTANCE_KM,
-    NEG_RATIO,
     NEG_WINDOW_DEG,
     RANDOM_SEED,
     RAW_DATA_DIR,
@@ -22,7 +26,11 @@ from src.config import (
 )
 
 EARTH_RADIUS_KM = 6371.0088
-INDIA_BBOX = (68.0, 6.0, 98.0, 37.0)  # min_lon, min_lat, max_lon, max_lat
+NE_COUNTRIES_URL = (
+    "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+    "ne_50m_admin_0_countries.geojson"
+)
+NE_COUNTRIES_CACHE = RAW_DATA_DIR / "ne_50m_admin_0_countries.geojson"
 
 STATE_AND_COUNTRY_NAMES: set[str] = {
     "india",
@@ -82,6 +90,14 @@ STATE_AND_COUNTRY_NAMES: set[str] = {
 }
 
 CONFIDENCE_RANK = {"high": 0, "medium": 1, "low": 2}
+STRICT_DEV_STATS = {"Producer", "Past Producer"}
+ALL_DEV_STATS = {"Producer", "Past Producer", "Occurrence", "Prospect"}
+LABEL_COLUMNS = ["lon", "lat", "label", "source", "confidence", "group_id", "name", "DEV_STAT"]
+
+
+def normalize_name(name: str) -> str:
+    """Collapse internal whitespace and lowercase for robust name matching."""
+    return " ".join(str(name).split()).strip().lower()
 
 
 def to_radians(df: pd.DataFrame) -> np.ndarray:
@@ -89,13 +105,20 @@ def to_radians(df: pd.DataFrame) -> np.ndarray:
     return np.radians(df[["lat", "lon"]].to_numpy(dtype=float))
 
 
-def haversine_km(lon1: float, lat1: float, lon2: float, lat2: float) -> float:
-    """Compute great-circle distance in km between two WGS84 points."""
-    rlat1, rlon1, rlat2, rlon2 = map(math.radians, [lat1, lon1, lat2, lon2])
-    dlat = rlat2 - rlat1
-    dlon = rlon2 - rlon1
-    a = math.sin(dlat / 2) ** 2 + math.cos(rlat1) * math.cos(rlat2) * math.sin(dlon / 2) ** 2
-    return 2.0 * EARTH_RADIUS_KM * math.asin(math.sqrt(a))
+def load_india_polygon() -> gpd.GeoDataFrame:
+    """Load Natural Earth admin-0 countries (downloading to cache if needed) and return India."""
+    if not NE_COUNTRIES_CACHE.exists():
+        NE_COUNTRIES_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(NE_COUNTRIES_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            NE_COUNTRIES_CACHE.write_bytes(resp.read())
+
+    countries = gpd.read_file(NE_COUNTRIES_CACHE)
+    name_col = "ADMIN" if "ADMIN" in countries.columns else "NAME"
+    india = countries[countries[name_col] == "India"][[name_col, "geometry"]].copy()
+    if india.empty:
+        raise RuntimeError("Could not find 'India' polygon in Natural Earth boundaries.")
+    return india
 
 
 def load_parivesh(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
@@ -122,20 +145,23 @@ def load_parivesh(path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     pos["source"] = pos["source"].fillna("parivesh").astype(str).str.strip().replace("", "parivesh")
     pos["name"] = pos["name"].fillna("").astype(str).str.strip()
     pos["confidence"] = "high"
-    return pos[["lon", "lat", "name", "source", "confidence"]], all_parivesh[["lon", "lat", "name"]]
+    pos["DEV_STAT"] = "Verified"
+    return pos[["lon", "lat", "name", "source", "confidence", "DEV_STAT"]], all_parivesh[["lon", "lat", "name"]]
 
 
-def load_and_filter_mrds(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, list[dict[str, str]]]:
-    """Load MRDS India Mn CSV, assign confidence, and drop generic/state-level rows."""
+def load_and_filter_mrds(
+    path: Path, india_gdf: gpd.GeoDataFrame
+) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, int], list[dict[str, str]]]:
+    """Load MRDS India Mn CSV, assign confidence, and drop non-India, generic, and area/town rows."""
     if not path.exists():
         raise FileNotFoundError(
             f"Missing MRDS India Mn file: {path}. Run `python -m src.fetch_mrds_india` first."
         )
-    df = pd.read_csv(path)
-    df = df.copy()
+    df = pd.read_csv(path).copy()
     df["lon"] = pd.to_numeric(df["lon"], errors="raise")
     df["lat"] = pd.to_numeric(df["lat"], errors="raise")
     df["SITE_NAME"] = df["SITE_NAME"].fillna("").astype(str).str.strip()
+    df["DEV_STAT"] = df["DEV_STAT"].fillna("Unknown").astype(str).str.strip()
     mn_only_bool = df["mn_only"].astype(str).str.strip().str.lower() == "true"
     df["confidence"] = np.where(mn_only_bool, "medium", "low")
     df["source"] = "mrds_india"
@@ -143,9 +169,14 @@ def load_and_filter_mrds(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, list[d
 
     all_mrds_coords = df[["lon", "lat", "name"]].copy()
 
-    # Detect same-name records within 1 km
+    # Country point-in-polygon check
+    gdf_pts = gpd.GeoDataFrame(df, geometry=gpd.points_from_xy(df["lon"], df["lat"]), crs="EPSG:4326")
+    joined = gpd.sjoin(gdf_pts, india_gdf, how="left", predicate="within")
+    in_india = joined.groupby(level=0)["ADMIN"].first().notna().to_numpy()
+
+    # Same-name records within 1 km
     same_name_within_1km = np.zeros(len(df), dtype=bool)
-    norm_names = df["name"].str.lower().str.strip()
+    norm_names = df["name"].apply(normalize_name)
     for _, idx in df.groupby(norm_names).groups.items():
         idx_list = list(idx)
         if len(idx_list) < 2:
@@ -157,20 +188,43 @@ def load_and_filter_mrds(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, list[d
             if len(nbrs) > 1:
                 same_name_within_1km[idx_list[pos_i]] = True
 
+    area_blocklist = {normalize_name(n) for n in AREA_LEVEL_NAMES}
+    filter_counts = {
+        "outside_india": 0,
+        "state_or_country": 0,
+        "same_name_1km": 0,
+        "area_or_town": 0,
+        "placeholder_coords": 0,
+    }
     dropped_logs: list[dict[str, str]] = []
     keep_mask = np.ones(len(df), dtype=bool)
-    for i, row in df.iterrows():
+    placeholder_coords: set[tuple[float, float]] = set()
+
+    for pos_i, (_, row) in enumerate(df.iterrows()):
         name_str = row["name"]
-        name_low = name_str.lower().strip()
+        name_norm = normalize_name(name_str)
         reasons: list[str] = []
-        if "state" in name_low:
-            reasons.append("SITE_NAME contains 'State'")
-        if name_low in STATE_AND_COUNTRY_NAMES:
-            reasons.append("SITE_NAME equals a state or country name")
-        if same_name_within_1km[df.index.get_loc(i)]:
-            reasons.append("multiple records with same SITE_NAME within 1 km")
+
+        if not in_india[pos_i]:
+            reasons.append("outside India")
+            filter_counts["outside_india"] += 1
+        is_state = "state" in name_norm or name_norm in STATE_AND_COUNTRY_NAMES
+        if is_state:
+            reasons.append("generic/state/country name")
+            filter_counts["state_or_country"] += 1
+        if same_name_within_1km[pos_i]:
+            reasons.append("same SITE_NAME within 1 km")
+            filter_counts["same_name_1km"] += 1
+        is_area = "area" in name_norm or name_norm in area_blocklist
+        if is_area:
+            reasons.append("area/town-level name")
+            filter_counts["area_or_town"] += 1
+
+        if is_state or is_area:
+            placeholder_coords.add((round(float(row["lon"]), 4), round(float(row["lat"]), 4)))
+
         if reasons:
-            keep_mask[df.index.get_loc(i)] = False
+            keep_mask[pos_i] = False
             dropped_logs.append(
                 {
                     "name": name_str or "(blank)",
@@ -180,8 +234,31 @@ def load_and_filter_mrds(path: Path) -> tuple[pd.DataFrame, pd.DataFrame, list[d
                 }
             )
 
-    filtered = df.loc[keep_mask, ["lon", "lat", "name", "source", "confidence"]].reset_index(drop=True)
-    return filtered, all_mrds_coords, dropped_logs
+    # Second pass: drop any remaining row sharing 4-decimal coordinates with a dropped area/state record
+    placeholder_removed: list[dict[str, str]] = []
+    for pos_i, (_, row) in enumerate(df.iterrows()):
+        if not keep_mask[pos_i]:
+            continue
+        coord_4 = (round(float(row["lon"]), 4), round(float(row["lat"]), 4))
+        if coord_4 in placeholder_coords:
+            keep_mask[pos_i] = False
+            filter_counts["placeholder_coords"] += 1
+            entry = {
+                "name": row["name"] or "(blank)",
+                "lon": f"{row['lon']:.5f}",
+                "lat": f"{row['lat']:.5f}",
+                "reason": "identical 4-decimal coordinates to dropped area/state record",
+            }
+            dropped_logs.append(entry)
+            placeholder_removed.append(entry)
+
+    if placeholder_removed:
+        print("Removed MRDS rows sharing 4-decimal coordinates with dropped area/state records:")
+        for item in placeholder_removed:
+            print(f"  - {item['name']} ({item['lon']}, {item['lat']})")
+
+    filtered = df.loc[keep_mask, ["lon", "lat", "name", "source", "confidence", "DEV_STAT"]].reset_index(drop=True)
+    return filtered, all_mrds_coords, filter_counts, dropped_logs
 
 
 def deduplicate_positives(df: pd.DataFrame, dedupe_km: float) -> tuple[pd.DataFrame, int]:
@@ -209,7 +286,7 @@ def deduplicate_positives(df: pd.DataFrame, dedupe_km: float) -> tuple[pd.DataFr
                 suppressed[j] = True
 
     dropped_count = len(work) - len(kept_indices)
-    deduped = work.loc[kept_indices, ["lon", "lat", "name", "source", "confidence"]].reset_index(drop=True)
+    deduped = work.loc[kept_indices, ["lon", "lat", "name", "source", "confidence", "DEV_STAT"]].reset_index(drop=True)
     return deduped, dropped_count
 
 
@@ -271,6 +348,7 @@ def sample_negatives(
                     "confidence": "n/a",
                     "group_id": gid,
                     "name": f"neg_{gid}_{idx}_{sampled + 1}",
+                    "DEV_STAT": "n/a",
                 }
             )
             sampled += 1
@@ -284,11 +362,50 @@ def sample_negatives(
     return pd.DataFrame(neg_rows)
 
 
-def build_folium_map(labels_df: pd.DataFrame, output_html: Path) -> None:
-    """Create interactive folium map of positives, negatives, and study-area bbox."""
+def build_label_set(
+    positives_subset: pd.DataFrame,
+    exclusion_sites: pd.DataFrame,
+    neg_ratio: float,
+    seed: int,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Assign group_id, sample negatives, and compute summary stats for one label set."""
+    pos = positives_subset.copy().reset_index(drop=True)
+    pos["label"] = 1
+    pos["group_id"] = [grid_group_id(float(r["lon"]), float(r["lat"])) for _, r in pos.iterrows()]
+
+    neg = sample_negatives(
+        positives=pos,
+        exclusion_sites=exclusion_sites,
+        neg_ratio=neg_ratio,
+        window_deg=NEG_WINDOW_DEG,
+        min_dist_km=MIN_NEG_DISTANCE_KM,
+        min_neg_sep_km=1.0,
+        seed=seed,
+    )
+    df = pd.concat([pos[LABEL_COLUMNS], neg[LABEL_COLUMNS]], ignore_index=True)
+
+    min_lon, min_lat, max_lon, max_lat = STUDY_AREA
+    in_study = pos[
+        (pos["lon"] >= min_lon)
+        & (pos["lon"] <= max_lon)
+        & (pos["lat"] >= min_lat)
+        & (pos["lat"] <= max_lat)
+    ]
+    stats = {
+        "positives": len(pos),
+        "negatives": len(neg),
+        "distinct_groups": int(df["group_id"].nunique()),
+        "in_study_bbox": len(in_study),
+        "dev_stat_counts": pos["DEV_STAT"].value_counts().to_dict(),
+    }
+    return df, stats
+
+
+def build_folium_map(strict_df: pd.DataFrame, output_html: Path) -> None:
+    """Create interactive folium map of strict set (positives red, negatives blue, study bbox)."""
     output_html.parent.mkdir(parents=True, exist_ok=True)
-    center_lat = float(labels_df["lat"].mean()) if not labels_df.empty else 21.8
-    center_lon = float(labels_df["lon"].mean()) if not labels_df.empty else 85.4
+    center_lat = float(strict_df["lat"].mean()) if not strict_df.empty else 21.8
+    center_lon = float(strict_df["lon"].mean()) if not strict_df.empty else 85.4
 
     m = folium.Map(location=[center_lat, center_lon], zoom_start=5, tiles="OpenStreetMap")
     folium.TileLayer(
@@ -308,18 +425,15 @@ def build_folium_map(labels_df: pd.DataFrame, output_html: Path) -> None:
         tooltip="Odisha Study Area BBox",
     ).add_to(m)
 
-    for _, row in labels_df.iterrows():
-        if int(row["label"]) == 1:
-            color = "red" if row["confidence"] == "high" else "orange"
-            radius = 6 if row["confidence"] == "high" else 5
-        else:
-            color = "blue"
-            radius = 4
+    for _, row in strict_df.iterrows():
+        is_pos = int(row["label"]) == 1
+        color = "red" if is_pos else "blue"
+        radius = 6 if is_pos else 4
         popup = (
             f"<b>{row['name']}</b><br>"
-            f"label={row['label']} | confidence={row['confidence']}<br>"
-            f"source={row['source']} | group={row['group_id']}<br>"
-            f"lon={row['lon']:.5f}, lat={row['lat']:.5f}"
+            f"label={row['label']} | DEV_STAT={row['DEV_STAT']}<br>"
+            f"confidence={row['confidence']} | source={row['source']}<br>"
+            f"group={row['group_id']} | lon={row['lon']:.5f}, lat={row['lat']:.5f}"
         )
         folium.CircleMarker(
             location=[float(row["lat"]), float(row["lon"])],
@@ -328,73 +442,51 @@ def build_folium_map(labels_df: pd.DataFrame, output_html: Path) -> None:
             fill=True,
             fill_color=color,
             fill_opacity=0.8,
-            popup=folium.Popup(popup, max_width=300),
+            popup=folium.Popup(popup, max_width=320),
         ).add_to(m)
 
     folium.LayerControl().add_to(m)
     m.save(str(output_html))
 
 
-def collect_warnings(labels_df: pd.DataFrame) -> list[str]:
-    """Check dataset quality conditions and return warning messages."""
-    warnings_list: list[str] = []
-    pos_df = labels_df[labels_df["label"] == 1]
-
-    if len(pos_df) < 30:
-        warnings_list.append(f"WARNING: Total positives ({len(pos_df)}) is below 30 (training will be weak).")
-
-    n_groups = int(labels_df["group_id"].nunique())
-    if n_groups < 5:
-        warnings_list.append(f"WARNING: Fewer than 5 distinct spatial groups ({n_groups}).")
-
-    min_lon, min_lat, max_lon, max_lat = INDIA_BBOX
-    outside = pos_df[
-        (pos_df["lon"] < min_lon)
-        | (pos_df["lon"] > max_lon)
-        | (pos_df["lat"] < min_lat)
-        | (pos_df["lat"] > max_lat)
-    ]
-    if not outside.empty:
-        warnings_list.append(
-            f"WARNING: {len(outside)} positive(s) fall outside India bounding region {INDIA_BBOX}."
-        )
-
-    dup_coords = labels_df[labels_df.duplicated(subset=["lon", "lat"], keep=False)]
-    if not dup_coords.empty:
-        warnings_list.append(f"WARNING: {len(dup_coords)} row(s) have exact duplicate coordinates.")
-
-    return warnings_list
-
-
 def write_summary_md(
     output_md: Path,
-    positives_df: pd.DataFrame,
-    negatives_df: pd.DataFrame,
-    low_conf_df: pd.DataFrame,
-    dropped_mrds: list[dict[str, str]],
+    filter_counts: dict[str, int],
     dedupe_dropped: int,
-    in_study_count: int,
-    n_groups: int,
+    low_conf_count: int,
+    strict_stats: dict[str, Any],
+    all_stats: dict[str, Any],
+    strict_pos: pd.DataFrame,
     warnings_list: list[str],
 ) -> None:
-    """Write markdown summary of label generation, counts, warnings, caveats, and positives."""
+    """Write markdown summary of QA filters, strict & all sets, warnings, and strict positives."""
     output_md.parent.mkdir(parents=True, exist_ok=True)
-    conf_counts = positives_df["confidence"].value_counts().to_dict()
-    src_counts = positives_df["source"].value_counts().to_dict()
-
     lines: list[str] = [
         "# Label Generation Summary",
         "",
-        "## Dataset Counts",
-        f"- **Training positives**: {len(positives_df)}",
-        f"  - By confidence: {conf_counts}",
-        f"  - By source: {src_counts}",
-        f"- **Low-confidence MRDS rows (excluded from labels.csv)**: {len(low_conf_df)}",
-        f"- **Negatives (`random_background`)**: {len(negatives_df)}",
-        f"- **Distinct spatial groups (`0.5°` grid)**: {n_groups}",
-        f"- **Training positives inside Odisha study bbox {STUDY_AREA}**: {in_study_count}",
-        f"- **MRDS generic/state-level rows dropped**: {len(dropped_mrds)}",
-        f"- **Near-duplicates removed within {DEDUPE_KM} km**: {dedupe_dropped}",
+        "## Filters Applied",
+        f"- Excluded non-India MRDS points (Natural Earth admin-0): {filter_counts['outside_india']}",
+        f"- Excluded generic/state/country-level MRDS names: {filter_counts['state_or_country']}",
+        f"- Excluded duplicate same-name MRDS records within 1 km: {filter_counts['same_name_1km']}",
+        f"- Excluded area/town-level MRDS names (`*Area*` + `AREA_LEVEL_NAMES`): {filter_counts['area_or_town']}",
+        f"- Excluded placeholder-coordinate MRDS rows (4-decimal match to dropped area/state): {filter_counts['placeholder_coords']}",
+        f"- Near-duplicates removed within {DEDUPE_KM} km: {dedupe_dropped}",
+        f"- Low-confidence mixed-commodity MRDS rows excluded (saved to `positives_low_confidence.csv`): {low_conf_count}",
+        "",
+        "## Dataset Sets",
+        "### Strict Set (`labels_strict.csv` & `labels.csv`, `NEG_RATIO=2.0`)",
+        f"- **Positives**: {strict_stats['positives']}",
+        f"- **Negatives**: {strict_stats['negatives']}",
+        f"- **Distinct spatial groups (`0.5°` grid)**: {strict_stats['distinct_groups']}",
+        f"- **Positives inside Odisha study bbox {STUDY_AREA}**: {strict_stats['in_study_bbox']}",
+        f"- **DEV_STAT counts**: {strict_stats['dev_stat_counts']}",
+        "",
+        "### All / Sensitivity Set (`labels_all.csv`, `NEG_RATIO=1.0`)",
+        f"- **Positives**: {all_stats['positives']}",
+        f"- **Negatives**: {all_stats['negatives']}",
+        f"- **Distinct spatial groups (`0.5°` grid)**: {all_stats['distinct_groups']}",
+        f"- **Positives inside Odisha study bbox {STUDY_AREA}**: {all_stats['in_study_bbox']}",
+        f"- **DEV_STAT counts**: {all_stats['dev_stat_counts']}",
         "",
         "## Warnings",
     ]
@@ -413,15 +505,15 @@ def write_summary_md(
             "- Random background negatives could occasionally land on unmapped manganese deposits.",
             "- All points require visual verification against satellite imagery before final modeling.",
             "",
-            "## Training Positives",
+            "## Strict Set Positives",
             "",
-            "| # | Name | Source | Confidence | Lon | Lat |",
-            "|---:|---|---|---|---:|---:|",
+            "| # | Name | DEV_STAT | Source | Confidence | Lon | Lat |",
+            "|---:|---|---|---|---|---:|---:|",
         ]
     )
-    for i, (_, row) in enumerate(positives_df.iterrows(), start=1):
+    for i, (_, row) in enumerate(strict_pos.iterrows(), start=1):
         lines.append(
-            f"| {i} | {row['name']} | {row['source']} | {row['confidence']} | "
+            f"| {i} | {row['name']} | {row['DEV_STAT']} | {row['source']} | {row['confidence']} | "
             f"{float(row['lon']):.5f} | {float(row['lat']):.5f} |"
         )
 
@@ -434,17 +526,19 @@ def main() -> None:
     mrds_mn_path = RAW_DATA_DIR / "mrds_india_mn.csv"
 
     try:
+        india_gdf = load_india_polygon()
         verified_pos, all_parivesh_coords = load_parivesh(parivesh_path)
-        mrds_filtered, all_mrds_coords, dropped_mrds = load_and_filter_mrds(mrds_mn_path)
-    except (FileNotFoundError, ValueError) as exc:
+        mrds_filtered, all_mrds_coords, filter_counts, dropped_mrds = load_and_filter_mrds(
+            mrds_mn_path, india_gdf
+        )
+    except (FileNotFoundError, ValueError, RuntimeError, urllib.error.URLError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         sys.exit(1)
 
     print(f"Loaded {len(verified_pos)} verified high-confidence positives from {parivesh_path}")
     print(f"Excluded-for-training Parivesh rows: {len(all_parivesh_coords) - len(verified_pos)}")
-    print(f"Loaded {len(mrds_filtered)} MRDS Mn rows after dropping {len(dropped_mrds)} generic/state rows:")
-    for d in dropped_mrds:
-        print(f"  - Dropped MRDS '{d['name']}' ({d['lon']}, {d['lat']}): {d['reason']}")
+    print(f"Loaded {len(mrds_filtered)} India MRDS Mn rows after dropping {len(dropped_mrds)} rows:")
+    print(f"  Filter breakdown: {filter_counts}")
 
     merged = pd.concat([verified_pos, mrds_filtered], ignore_index=True)
     deduped, dedupe_dropped = deduplicate_positives(merged, DEDUPE_KM)
@@ -455,67 +549,64 @@ def main() -> None:
     low_conf.to_csv(low_conf_path, index=False)
     print(f"Saved {len(low_conf)} low-confidence rows to {low_conf_path}")
 
-    train_pos = deduped[deduped["confidence"].isin(["high", "medium"])].reset_index(drop=True)
-    train_pos["label"] = 1
-    train_pos["group_id"] = [grid_group_id(float(r["lon"]), float(r["lat"])) for _, r in train_pos.iterrows()]
+    train_pool = deduped[deduped["confidence"].isin(["high", "medium"])].reset_index(drop=True)
+    strict_pos = train_pool[
+        (train_pool["confidence"] == "high") | (train_pool["DEV_STAT"].isin(STRICT_DEV_STATS))
+    ].reset_index(drop=True)
+    all_pos = train_pool[
+        (train_pool["confidence"] == "high") | (train_pool["DEV_STAT"].isin(ALL_DEV_STATS))
+    ].reset_index(drop=True)
 
     exclusion_sites = pd.concat(
         [all_mrds_coords[["lon", "lat"]], all_parivesh_coords[["lon", "lat"]]],
         ignore_index=True,
     )
-    negatives = sample_negatives(
-        positives=train_pos,
-        exclusion_sites=exclusion_sites,
-        neg_ratio=NEG_RATIO,
-        window_deg=NEG_WINDOW_DEG,
-        min_dist_km=MIN_NEG_DISTANCE_KM,
-        min_neg_sep_km=1.0,
-        seed=RANDOM_SEED,
-    )
 
-    cols = ["lon", "lat", "label", "source", "confidence", "group_id", "name"]
-    labels_df = pd.concat([train_pos[cols], negatives[cols]], ignore_index=True)
+    strict_df, strict_stats = build_label_set(strict_pos, exclusion_sites, neg_ratio=2.0, seed=RANDOM_SEED)
+    all_df, all_stats = build_label_set(all_pos, exclusion_sites, neg_ratio=1.0, seed=RANDOM_SEED)
+
+    strict_path = RAW_DATA_DIR / "labels_strict.csv"
+    all_path = RAW_DATA_DIR / "labels_all.csv"
     labels_path = RAW_DATA_DIR / "labels.csv"
-    labels_df.to_csv(labels_path, index=False)
-    print(f"Saved {len(labels_df)} total rows to {labels_path}")
 
-    min_lon, min_lat, max_lon, max_lat = STUDY_AREA
-    in_study = train_pos[
-        (train_pos["lon"] >= min_lon)
-        & (train_pos["lon"] <= max_lon)
-        & (train_pos["lat"] >= min_lat)
-        & (train_pos["lat"] <= max_lat)
-    ]
-    n_groups = int(labels_df["group_id"].nunique())
+    strict_df.to_csv(strict_path, index=False)
+    all_df.to_csv(all_path, index=False)
+    shutil.copyfile(strict_path, labels_path)
+    print(f"Saved {len(strict_df)} rows to {strict_path} (and copied to {labels_path})")
+    print(f"Saved {len(all_df)} rows to {all_path}")
 
     print("\n=== LABEL SUMMARY ===")
-    print(f"Positives total: {len(train_pos)}")
-    print(f"Positives by confidence: {train_pos['confidence'].value_counts().to_dict()}")
-    print(f"Positives by source: {train_pos['source'].value_counts().to_dict()}")
-    print(f"Negatives count: {len(negatives)}")
-    print(f"Distinct spatial groups: {n_groups}")
-    print(f"Positives inside Odisha study bbox {STUDY_AREA}: {len(in_study)}")
+    print(f"Strict set: {strict_stats}")
+    print(f"All set:    {all_stats}")
 
-    warnings_list = collect_warnings(labels_df)
+    warnings_list: list[str] = []
+    if strict_stats["positives"] < 30:
+        warnings_list.append(
+            f"WARNING: Strict set has fewer than 30 positives ({strict_stats['positives']})."
+        )
+    if strict_stats["distinct_groups"] < 10:
+        warnings_list.append(
+            f"WARNING: Strict set has fewer than 10 spatial groups ({strict_stats['distinct_groups']})."
+        )
+
     if warnings_list:
         print("\n=== WARNINGS ===")
         for w in warnings_list:
             print(w)
 
     map_path = RESULTS_DIR / "label_check.html"
-    build_folium_map(labels_df, map_path)
-    print(f"Saved map to {map_path}")
+    build_folium_map(strict_df, map_path)
+    print(f"Saved strict-set map to {map_path}")
 
     summary_path = RESULTS_DIR / "label_summary.md"
     write_summary_md(
         output_md=summary_path,
-        positives_df=train_pos,
-        negatives_df=negatives,
-        low_conf_df=low_conf,
-        dropped_mrds=dropped_mrds,
+        filter_counts=filter_counts,
         dedupe_dropped=dedupe_dropped,
-        in_study_count=len(in_study),
-        n_groups=n_groups,
+        low_conf_count=len(low_conf),
+        strict_stats=strict_stats,
+        all_stats=all_stats,
+        strict_pos=strict_pos,
         warnings_list=warnings_list,
     )
     print(f"Saved summary to {summary_path}")

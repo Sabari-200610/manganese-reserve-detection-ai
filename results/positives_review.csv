@@ -1,0 +1,99 @@
+name,lon,lat,source,confidence,DEV_STAT,Grade,CODE_LIST,country
+Katasahi Q1,85.31859,21.95803,IBM MCDR report (UTM 45N converted),high,,,,India
+Patamunda,85.30797,21.87017,SEIAA Odisha EC documents,high,,,,India
+Adilabad,79.61656000000005,22.88286000000005,mrds_india,medium,Occurrence,C, MN,India
+Agarware,80.20867000000004,21.87447000000003,mrds_india,medium,Occurrence,D, MN,India
+Amatola,80.11701000000005,21.76615000000004,mrds_india,medium,Occurrence,D, MN,India
+Baihar,80.56700000000006,22.04945000000004,mrds_india,medium,Occurrence,D, MN,India
+Balapur Hamesha Mine,76.60043000000007,20.809570000000065,mrds_india,medium,Producer,D, MN,India
+Balapur/Hamesha,79.70035000000007,21.549500000000023,mrds_india,medium,Occurrence,C, MN,India
+Banjari,80.31701000000004,21.88280000000003,mrds_india,medium,Occurrence,D, MN,India
+Banjartola,80.27534000000009,21.957790000000045,mrds_india,medium,Past Producer,D, MN,India
+Barbaspur,80.10867000000007,21.79947000000004,mrds_india,medium,Occurrence,D, MN,India
+Barbil,85.35020000000009,22.11614000000003,mrds_india,medium,Producer,C, MN,India
+Behrai,80.13367000000005,21.849470000000053,mrds_india,medium,Occurrence,D, MN,India
+Beldongri,79.30036000000007,21.349510000000063,mrds_india,medium,Producer,B, MN,India
+Bhandarbori Mine,79.45036000000005,21.39951000000008,mrds_india,medium,Producer,C, MN,India
+Bhandi Dhundan.,73.33391000000006,34.298550000000034,mrds_india,medium,Occurrence,D, MN,Pakistan
+Bharweli,80.18367000000006,21.816140000000075,mrds_india,medium,Past Producer,C, MN,India
+Bharweli,80.23367000000007,21.83280000000008,mrds_india,medium,Occurrence,D, MN,India
+Bhutuda Mine,84.50478000000004,20.565990000000056,mrds_india,medium,Producer,D, MN,India
+Birsola,80.11701000000005,21.87447000000003,mrds_india,medium,Occurrence,D, MN,India
+Cape Gadani,69.38662000000005,29.965880000000027,mrds_india,medium,Occurrence,D, MN,Pakistan
+Cavarem,74.14215000000007,15.125100000000032,mrds_india,medium,Producer,C, MN,India
+Chaibasa Area,85.81019000000003,22.54940000000005,mrds_india,medium,Past Producer,D, MN,India
+Chatera,80.13367000000005,21.86614000000003,mrds_india,medium,Occurrence,D, MN,India
+Chiklajhori,80.40033000000005,21.949460000000045,mrds_india,medium,Occurrence,D, MN,India
+Chorbaoli-Muknapur Manganese Ore,79.31036000000006,21.47950000000003,mrds_india,medium,Prospect,C, MN,India
+Dhapera,80.16284000000007,21.891140000000064,mrds_india,medium,Occurrence,D, MN,India
+Dhapewata,80.19201000000004,21.891140000000064,mrds_india,medium,Occurrence,D, MN,India
+Dongargaon,80.08367000000004,21.716150000000027,mrds_india,medium,Occurrence,D, MN,India
+Ekodi,80.14201000000008,21.79114000000004,mrds_india,medium,Occurrence,D, MN,India
+Enkatola,80.16701000000006,21.366180000000043,mrds_india,medium,Occurrence,D, MN,India
+Galdanian,73.31725000000006,34.265220000000056,mrds_india,medium,Occurrence,D, MN,Pakistan
+Gaonajhola,80.36701000000005,22.007780000000025,mrds_india,medium,Occurrence,D, MN,India
+Garbham,79.58501000000007,16.605410000000063,mrds_india,medium,Occurrence,C, MN,India
+Garra,80.15034000000009,21.79947000000004,mrds_india,medium,Occurrence,D, MN,India
+Ghondi,80.41700000000003,21.916130000000067,mrds_india,medium,Past Producer,D, MN,India
+Ghura Gali,73.46725000000004,34.298550000000034,mrds_india,medium,Occurrence,D, MN,Pakistan
+Goguldoho Mines: Western and East,79.43036000000006,21.40951000000007,mrds_india,medium,Producer,C, MN,India
+Gongalpara,80.30034000000006,21.89946000000004,mrds_india,medium,Occurrence,D, MN,India
+Gulla Hurki,79.99202000000008,21.878640000000075,mrds_india,medium,Occurrence,C, MN,India
+Gumgaon,78.98367000000007,21.39951000000008,mrds_india,medium,Producer,B, MN,India
+Hirapur,80.24201000000005,21.849470000000053,mrds_india,medium,Occurrence,D, MN,India
+Hirmutola,80.13367000000005,21.982790000000023,mrds_india,medium,Occurrence,D, MN,India
+Hopong,97.23321000000004,20.74956000000003,mrds_india,medium,Producer,C, MN,Myanmar
+Jagantola and Ghondi Mines,80.26034000000004,21.949460000000045,mrds_india,medium,Past Producer,D, MN,India
+Jamunjhola,80.23784000000006,21.92168000000004,mrds_india,medium,Occurrence,D, MN,India
+Janapalacheruvu Deposit,79.15035000000006,15.460060000000055,mrds_india,medium,Past Producer,D, MN,India
+Junewani Mines Area:  Junewani Mi,79.26036000000005,21.47950000000003,mrds_india,medium,Producer,C, MN,India
+Kajlidongri,74.51716000000005,22.94939000000005,mrds_india,medium,Past Producer,C, MN,India
+Kalaparbat Mine,85.30020000000007,22.29942000000005,mrds_india,medium,Producer,D, MN,India
+Kanatola,80.35034000000007,21.87447000000003,mrds_india,medium,Occurrence,D, MN,India
+Kanavehalli Group Deposits,76.55042000000003,15.080100000000073,mrds_india,medium,Prospect,C, MN,India
+Katangi,79.80035000000004,21.76615000000004,mrds_india,medium,Occurrence,D, MN,India
+Kategaon,80.15867000000003,21.99113000000005,mrds_india,medium,Occurrence,D, MN,India
+Keonjhar Mn Deposits,85.41020000000003,22.029440000000022,mrds_india,medium,Producer,B, MN,India
+Kera,80.11701000000005,21.749480000000062,mrds_india,medium,Occurrence,D, MN,India
+Khara,80.26701000000008,21.96613000000008,mrds_india,medium,Occurrence,D, MN,India
+Killa,73.50058000000007,34.36521000000005,mrds_india,medium,Occurrence,D, MN,Pakistan
+Kokma,80.26701000000008,21.982790000000023,mrds_india,medium,Occurrence,D, MN,India
+Kosmi,80.20867000000004,21.79947000000004,mrds_india,medium,Occurrence,D, MN,India
+Kot Pahar,80.40866000000005,21.891140000000064,mrds_india,medium,Occurrence,D, MN,India
+Kurthitola,80.25034000000005,21.949460000000045,mrds_india,medium,Occurrence,D, MN,India
+Laugur,80.35034000000007,21.932790000000068,mrds_india,medium,Past Producer,C, MN,India
+Maharashtra/Mahya Pradesh Area,79.00038000000006,21.99947000000003,mrds_india,medium,Producer,C, MN,India
+Mansar,79.26036000000005,21.39951000000008,mrds_india,medium,Producer,B, MN,India
+Miara,73.50058000000007,34.43187000000006,mrds_india,medium,Occurrence,D, MN,Pakistan
+Mudda Mines,79.41036000000008,21.459500000000048,mrds_india,medium,Past Producer,C, MN,India
+Naveli,74.16715000000005,15.133430000000033,mrds_india,medium,Producer,C, MN,India
+Naweoba,69.51734000000005,31.348760000000027,mrds_india,medium,Occurrence,D, MN,Pakistan
+Netravli,74.20881000000003,15.088990000000024,mrds_india,medium,Producer,C, MN,India
+Nishkal,83.21693000000005,19.21637000000004,mrds_india,medium,Occurrence,C, MN,India
+Orissa Deposits,85.66686000000004,21.632810000000063,mrds_india,medium,Producer,C, MN,India
+Peli,80.26701000000008,21.86614000000003,mrds_india,medium,Occurrence,D, MN,India
+Pindkapar,80.43366000000003,21.982790000000023,mrds_india,medium,Occurrence,D, MN,India
+Piparia,80.16701000000006,21.749480000000062,mrds_india,medium,Occurrence,D, MN,India
+Polwatur,80.29201000000006,21.99947000000003,mrds_india,medium,Occurrence,D, MN,India
+Rajpur,80.36701000000005,21.982790000000023,mrds_india,medium,Occurrence,D, MN,India
+Ramrama,79.94202000000007,21.855030000000056,mrds_india,medium,Occurrence,C, MN,India
+Rivona,74.10881000000006,15.166760000000068,mrds_india,medium,Past Producer,C, MN,India
+Salai-Ghoti Belt,79.43036000000006,21.50950000000006,mrds_india,medium,Past Producer,C, MN,India
+Salgini,74.25048000000004,15.008440000000064,mrds_india,medium,Producer,C, MN,India
+Salpa,80.35034000000007,21.99947000000003,mrds_india,medium,Occurrence,D, MN,India
+Samnapur,80.48366000000004,21.96613000000008,mrds_india,medium,Occurrence,D, MN,India
+Sandur,76.18530000000004,14.68706000000003,mrds_india,medium,Occurrence,C, MN,India
+Sanguem,74.16715000000005,15.225090000000025,mrds_india,medium,Past Producer,C, MN,India
+Singhbhum,87.99351000000007,23.791670000000067,mrds_india,medium,Occurrence,C, MN,India
+Sonpuri,80.46700000000004,21.949460000000045,mrds_india,medium,Occurrence,D, MN,India
+Tagaung Taung,96.18213000000009,23.572920000000067,mrds_india,medium,Producer,C, MN,Myanmar
+Talabori,80.31701000000004,21.949460000000045,mrds_india,medium,Occurrence,D, MN,India
+Thal,71.50063000000006,33.66527000000008,mrds_india,medium,Occurrence,D, MN,Pakistan
+Tirodi,79.75035000000008,21.68278000000004,mrds_india,medium,Producer,B, MN,India
+Titwa,80.13367000000005,21.995290000000068,mrds_india,medium,Occurrence,D, MN,India
+Ukwa,80.46033000000006,21.95946000000004,mrds_india,medium,Producer,B, MN,India
+Ukwa,80.46700000000004,21.96613000000008,mrds_india,medium,Producer,C, MN,India
+Verlem,74.25048000000004,15.050100000000045,mrds_india,medium,Producer,C, MN,India
+Viliena,74.25048000000004,15.166760000000068,mrds_india,medium,Producer,C, MN,India
+Waraseoni,80.04201000000006,21.76615000000004,mrds_india,medium,Occurrence,D, MN,India
+Waregaon Deposit,79.41036000000008,21.32952000000006,mrds_india,medium,Past Producer,D, MN,India

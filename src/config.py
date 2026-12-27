@@ -35,8 +35,19 @@ RANDOM_SEED = 42
 NEG_RATIO = 1.0
 MIN_NEG_DISTANCE_KM = 3
 NEG_WINDOW_DEG = 0.4
-DEDUPE_KM = 1
+DEDUPE_KM = 2
 N_SPATIAL_FOLDS = 5
+
+AREA_LEVEL_NAMES: tuple[str, ...] = (
+    "Adilabad",
+    "Baihar",
+    "Barbil",
+    "Chaibasa Area",
+    "Junewani Mines Area: Junewani Mi",
+    "Maharashtra/Mahya Pradesh Area",
+    "Orissa Deposits",
+    "Orissa State",
+)
 
 # Prospectivity classification thresholds (Low / Medium / High)
 PROSPECTIVITY_THRESHOLDS: dict[str, tuple[float, float]] = {
