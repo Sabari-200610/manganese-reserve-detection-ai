@@ -1,30 +1,30 @@
 name,lon,lat,DEV_STAT,source,bucket,pit_lon,pit_lat,mining_type,notes
-Katasahi Q2,85.32359,21.95497,Verified,IBM MCDR report (UTM 45N converted),,,,,
-Patamunda,85.30797,21.87017,Verified,SEIAA Odisha EC documents,,,,,
+Katasahi Q2,85.32359,21.95497,Verified,IBM MCDR report (UTM 45N converted),B,85.31778,21.9552,open-cast,pin sits on village and cleared ground; large bare terraced scar about 600 m W partly cut off in screenshot; pit position ESTIMATED from screenshot - verify; may belong to a neighbouring lease; image 2024-04-25
+Patamunda,85.30797,21.87017,Verified,SEIAA Odisha EC documents,,,,,PENDING - screenshot too zoomed out; pin on village; dark water body about 1.5 km S could be a flooded pit or a village tank; need a closer screenshot
 Balapur Hamesha Mine,76.60043000000007,20.809570000000065,Producer,mrds_india,,,,,
 Banjartola,80.27534000000009,21.957790000000045,Past Producer,mrds_india,,,,,
 Beldongri,79.30036000000007,21.349510000000063,Producer,mrds_india,,,,,
 Bhandarbori Mine,79.45036000000005,21.39951000000008,Producer,mrds_india,,,,,
 Bharweli,80.18367000000006,21.816140000000075,Past Producer,mrds_india,,,,,
-Bhutuda Mine,84.50478000000004,20.565990000000056,Producer,mrds_india,,,,,
-Cavarem,74.14215000000007,15.125100000000032,Producer,mrds_india,,,,,
+Bhutuda Mine,84.50478000000004,20.565990000000056,Producer,mrds_india,D,,,unclear,dense forest; small pale patches 150-300 m away look like rock outcrops; no pit visible; image 2026-10-22
+Cavarem,74.14215000000007,15.125100000000032,Producer,mrds_india,B,74.13995,15.11936,inactive,cluster of flooded pits and bare red ground about 650 m SSW; Rivona quarry also about 900 m W; may belong to neighbouring mines; position ESTIMATED; image date not visible
 Ghondi,80.41700000000003,21.916130000000067,Past Producer,mrds_india,,,,,
 Goguldoho Mines: Western and East,79.43036000000006,21.40951000000007,Producer,mrds_india,,,,,
 Gumgaon,78.98367000000007,21.39951000000008,Producer,mrds_india,,,,,
 Janapalacheruvu Deposit,79.15035000000006,15.460060000000055,Past Producer,mrds_india,,,,,
 Kajlidongri,74.51716000000005,22.94939000000005,Past Producer,mrds_india,,,,,
-Kalaparbat Mine,85.30020000000007,22.29942000000005,Producer,mrds_india,,,,,
-Keonjhar Mn Deposits,85.41020000000003,22.029440000000022,Producer,mrds_india,,,,,
+Kalaparbat Mine,85.30020000000007,22.29942000000005,Producer,mrds_india,C,,,unclear,dense forest; no pit within 1 km; iron mining area nearby (label reads riya Mines Hospital); likely mislocated; image 2025-12-27
+Keonjhar Mn Deposits,85.41020000000003,22.029440000000022,Producer,mrds_india,C,,,unclear,pin on scrub hillside next to Joda town; large red open-cast scar about 1.5 km NW probably iron; no pit within 1 km
 Laugur,80.35034000000007,21.932790000000068,Past Producer,mrds_india,,,,,
 Mansar,79.26036000000005,21.39951000000008,Producer,mrds_india,,,,,
 Mudda Mines,79.41036000000008,21.459500000000048,Past Producer,mrds_india,,,,,
-Naveli,74.16715000000005,15.133430000000033,Producer,mrds_india,,,,,
-Netravli,74.20881000000003,15.088990000000024,Producer,mrds_india,,,,,
+Naveli,74.16715000000005,15.133430000000033,Producer,mrds_india,A,74.16596,15.13479,open-cast,large terraced open pit with benches touching the pin area; pit centre about 200 m NW and cut off at top of screenshot; position ESTIMATED; image 2026-11-01
+Netravli,74.20881000000003,15.088990000000024,Producer,mrds_india,C,,,unclear,forest and plantation; only a small bare patch about 300 m S; no pit visible within 1 km; image 2026-11-01
 Rivona,74.10881000000006,15.166760000000068,Past Producer,mrds_india,,,,,
 Salai-Ghoti Belt,79.43036000000006,21.50950000000006,Past Producer,mrds_india,,,,,
-Salgini,74.25048000000004,15.008440000000064,Producer,mrds_india,,,,,
+Salgini,74.25048000000004,15.008440000000064,Producer,mrds_india,B,74.25564,15.00757,open-cast,bare reddish terraced scar about 560 m ESE; could be old mine or natural laterite - uncertain; other bare patches about 700 m N; position ESTIMATED; image date not visible
 Sanguem,74.16715000000005,15.225090000000025,Past Producer,mrds_india,,,,,
 Tirodi,79.75035000000008,21.68278000000004,Producer,mrds_india,,,,,
-Verlem,74.25048000000004,15.050100000000045,Producer,mrds_india,,,,,
+Verlem,74.25048000000004,15.050100000000045,Producer,mrds_india,B,74.25801,15.04771,inactive,pin in forest; flooded pit and bare red scars about 850 m ESE; more bare patches S of pin; pit position ESTIMATED from screenshot; image date not visible
 Viliena,74.25048000000004,15.166760000000068,Producer,mrds_india,,,,,
 Waregaon Deposit,79.41036000000008,21.32952000000006,Past Producer,mrds_india,,,,,
