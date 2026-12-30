@@ -1,0 +1,514 @@
+<?xml version="1.0" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Manganese Strict Set Review</name>
+    <Style id="posStyle">
+      <IconStyle>
+        <color>ff0000ff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Style id="negStyle">
+      <IconStyle>
+        <color>ffff0000</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href>
+        </Icon>
+      </IconStyle>
+    </Style>
+    <Folder>
+      <name>Strict Positives (29)</name>
+      <Placemark>
+        <name>Katasahi Q2</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Katasahi Q2
+DEV_STAT: Verified
+Source: IBM MCDR report (UTM 45N converted)
+Lon/Lat: 85.32359, 21.95497</description>
+        <Point>
+          <coordinates>85.32359,21.95497,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Patamunda</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Patamunda
+DEV_STAT: Verified
+Source: SEIAA Odisha EC documents
+Lon/Lat: 85.30797, 21.87017</description>
+        <Point>
+          <coordinates>85.30797,21.87017,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Balapur Hamesha Mine</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Balapur Hamesha Mine
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 76.60043, 20.80957</description>
+        <Point>
+          <coordinates>76.60043000000007,20.809570000000065,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Banjartola</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Banjartola
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 80.27534, 21.95779</description>
+        <Point>
+          <coordinates>80.27534000000009,21.957790000000045,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Beldongri</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Beldongri
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 79.30036, 21.34951</description>
+        <Point>
+          <coordinates>79.30036000000007,21.349510000000063,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bhandarbori Mine</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Bhandarbori Mine
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 79.45036, 21.39951</description>
+        <Point>
+          <coordinates>79.45036000000005,21.39951000000008,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bharweli</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Bharweli
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 80.18367, 21.81614</description>
+        <Point>
+          <coordinates>80.18367000000006,21.816140000000075,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Bhutuda Mine</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Bhutuda Mine
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 84.50478, 20.56599</description>
+        <Point>
+          <coordinates>84.50478000000004,20.565990000000056,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Cavarem</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Cavarem
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 74.14215, 15.12510</description>
+        <Point>
+          <coordinates>74.14215000000007,15.125100000000032,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Ghondi</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Ghondi
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 80.41700, 21.91613</description>
+        <Point>
+          <coordinates>80.41700000000003,21.916130000000067,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Goguldoho Mines: Western and East</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Goguldoho Mines: Western and East
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 79.43036, 21.40951</description>
+        <Point>
+          <coordinates>79.43036000000006,21.40951000000007,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Gumgaon</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Gumgaon
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 78.98367, 21.39951</description>
+        <Point>
+          <coordinates>78.98367000000007,21.39951000000008,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Janapalacheruvu Deposit</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Janapalacheruvu Deposit
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 79.15035, 15.46006</description>
+        <Point>
+          <coordinates>79.15035000000006,15.460060000000055,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kajlidongri</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Kajlidongri
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 74.51716, 22.94939</description>
+        <Point>
+          <coordinates>74.51716000000005,22.94939000000005,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Kalaparbat Mine</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Kalaparbat Mine
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 85.30020, 22.29942</description>
+        <Point>
+          <coordinates>85.30020000000007,22.29942000000005,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Keonjhar Mn Deposits</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Keonjhar Mn Deposits
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 85.41020, 22.02944</description>
+        <Point>
+          <coordinates>85.41020000000003,22.029440000000022,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Laugur</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Laugur
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 80.35034, 21.93279</description>
+        <Point>
+          <coordinates>80.35034000000007,21.932790000000068,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mansar</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Mansar
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 79.26036, 21.39951</description>
+        <Point>
+          <coordinates>79.26036000000005,21.39951000000008,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Mudda Mines</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Mudda Mines
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 79.41036, 21.45950</description>
+        <Point>
+          <coordinates>79.41036000000008,21.459500000000048,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Naveli</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Naveli
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 74.16715, 15.13343</description>
+        <Point>
+          <coordinates>74.16715000000005,15.133430000000033,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Netravli</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Netravli
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 74.20881, 15.08899</description>
+        <Point>
+          <coordinates>74.20881000000003,15.088990000000024,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Rivona</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Rivona
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 74.10881, 15.16676</description>
+        <Point>
+          <coordinates>74.10881000000006,15.166760000000068,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Salai-Ghoti Belt</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Salai-Ghoti Belt
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 79.43036, 21.50950</description>
+        <Point>
+          <coordinates>79.43036000000006,21.50950000000006,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Salgini</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Salgini
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 74.25048, 15.00844</description>
+        <Point>
+          <coordinates>74.25048000000004,15.008440000000064,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Sanguem</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Sanguem
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 74.16715, 15.22509</description>
+        <Point>
+          <coordinates>74.16715000000005,15.225090000000025,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Tirodi</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Tirodi
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 79.75035, 21.68278</description>
+        <Point>
+          <coordinates>79.75035000000008,21.68278000000004,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Verlem</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Verlem
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 74.25048, 15.05010</description>
+        <Point>
+          <coordinates>74.25048000000004,15.050100000000045,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Viliena</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Viliena
+DEV_STAT: Producer
+Source: mrds_india
+Lon/Lat: 74.25048, 15.16676</description>
+        <Point>
+          <coordinates>74.25048000000004,15.166760000000068,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Waregaon Deposit</name>
+        <styleUrl>#posStyle</styleUrl>
+        <description>Name: Waregaon Deposit
+DEV_STAT: Past Producer
+Source: mrds_india
+Lon/Lat: 79.41036, 21.32952</description>
+        <Point>
+          <coordinates>79.41036000000008,21.32952000000006,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Strict Negatives - Chips Sample (15)</name>
+      <Placemark>
+        <name>neg_g_43_170_0_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_43_170_0_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 85.54275, 21.90607</description>
+        <Point>
+          <coordinates>85.54275483884477,21.90607275180164,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_41_153_2_2</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_41_153_2_2
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 76.49707, 21.15098</description>
+        <Point>
+          <coordinates>76.49706841938614,21.150981991078943,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_44_170_15_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_44_170_15_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 85.46239, 22.24144</description>
+        <Point>
+          <coordinates>85.46238888518498,22.241439085932843,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_43_160_6_2</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_43_160_6_2
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 80.15705, 21.45118</description>
+        <Point>
+          <coordinates>80.1570468029817,21.45118301262986,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_42_158_17_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_42_158_17_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 78.90700, 21.22462</description>
+        <Point>
+          <coordinates>78.90700219335129,21.22461711361768,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_42_158_28_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_42_158_28_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 79.35603, 21.43137</description>
+        <Point>
+          <coordinates>79.35603443182016,21.43136707256201,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_45_149_13_2</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_45_149_13_2
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 74.48429, 23.00438</description>
+        <Point>
+          <coordinates>74.48429262043072,23.004382956762367,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_44_170_15_2</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_44_170_15_2
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 85.51797, 22.07230</description>
+        <Point>
+          <coordinates>85.5179746560005,22.072303520526415,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_30_148_23_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_30_148_23_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 73.94488, 15.37796</description>
+        <Point>
+          <coordinates>73.94488472169644,15.377958131639677,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_43_160_6_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_43_160_6_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 80.40638, 21.57185</description>
+        <Point>
+          <coordinates>80.40637679765908,21.57185096628165,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_30_148_24_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_30_148_24_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 73.97985, 15.60043</description>
+        <Point>
+          <coordinates>73.97984596916766,15.600431101878204,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_43_170_1_2</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_43_170_1_2
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 85.51688, 22.09902</description>
+        <Point>
+          <coordinates>85.51688176159229,22.099021444221563,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_43_158_22_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_43_158_22_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 79.27157, 21.61373</description>
+        <Point>
+          <coordinates>79.27156967131836,21.61372607449517,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_45_149_13_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_45_149_13_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 74.68129, 23.17397</description>
+        <Point>
+          <coordinates>74.68129230290111,23.173973224817622,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>neg_g_42_158_4_1</name>
+        <styleUrl>#negStyle</styleUrl>
+        <description>Name: neg_g_42_158_4_1
+DEV_STAT: nan
+Source: random_background
+Lon/Lat: 79.34403, 21.00056</description>
+        <Point>
+          <coordinates>79.34402782961274,21.00056380488341,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
