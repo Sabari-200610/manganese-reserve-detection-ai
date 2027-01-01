@@ -113,11 +113,17 @@ manganese-reserve-detection-ai/
    streamlit run app/app.py
    ```
 
+## Run the dashboard
+
+```bash
+streamlit run app/app.py
+```
+
 ## Project Status
 
-**Project Status: Initial stage - setup complete, implementation in progress**
+**Project Status: Pilot complete — labels reviewed, nested CV & permutation test evaluated, candidate disturbed-ground map & Streamlit dashboard ready**
 
-Repository structure, documentation, configuration placeholders, and module stubs are in place. Data acquisition, feature engineering, model training, and dashboard integration will follow in subsequent stages.
+The end-to-end pilot pipeline (`fetch_mrds_india.py`, `build_labels.py`, `feature_extraction.py`, `train_model.py`, `diagnostics.py`, `relabel_and_retrain.py`, `final_model.py`) and the interactive results dashboard (`app/app.py`) are implemented. See `results/final_report.md` for nested CV metrics, permutation p-value, and pilot caveats.
 
 ## Limitations
 
