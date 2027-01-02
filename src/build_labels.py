@@ -407,14 +407,15 @@ def build_folium_map(strict_df: pd.DataFrame, output_html: Path) -> None:
     center_lat = float(strict_df["lat"].mean()) if not strict_df.empty else 21.8
     center_lon = float(strict_df["lon"].mean()) if not strict_df.empty else 85.4
 
-    m = folium.Map(location=[center_lat, center_lon], zoom_start=5, tiles="OpenStreetMap")
+    m = folium.Map(location=[center_lat, center_lon], zoom_start=5, tiles=None)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri World Imagery",
+        attr="Esri",
         name="Satellite (Esri)",
         overlay=False,
         control=True,
     ).add_to(m)
+    folium.TileLayer("cartodbpositron", name="CartoDB Positron").add_to(m)
 
     min_lon, min_lat, max_lon, max_lat = STUDY_AREA
     folium.Rectangle(

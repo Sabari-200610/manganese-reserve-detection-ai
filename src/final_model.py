@@ -485,10 +485,10 @@ def build_candidate_map(
     m = folium.Map(location=[(min_lat + max_lat) / 2, (min_lon + max_lon) / 2], zoom_start=11, tiles=None)
     folium.TileLayer(
         tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Esri World Imagery",
+        attr="Esri",
         name="Satellite (Esri)",
     ).add_to(m)
-    folium.TileLayer("OpenStreetMap", name="OpenStreetMap").add_to(m)
+    folium.TileLayer("cartodbpositron", name="CartoDB Positron").add_to(m)
     folium.raster_layers.ImageOverlay(
         image=str(overlay_path),
         bounds=[[min_lat, min_lon], [max_lat, max_lon]],

@@ -138,8 +138,14 @@ def render_labels() -> None:
     m = folium.Map(
         location=[float(labels_df["lat"].mean()), float(labels_df["lon"].mean())],
         zoom_start=5,
-        tiles="OpenStreetMap",
+        tiles=None,
     )
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri",
+        name="Satellite (Esri)",
+    ).add_to(m)
+    folium.TileLayer("cartodbpositron", name="CartoDB Positron").add_to(m)
     for _, row in labels_df.iterrows():
         is_pos = int(row["label"]) == 1
         color = "red" if is_pos else "blue"
@@ -152,6 +158,7 @@ def render_labels() -> None:
             fill_opacity=0.8,
             popup=f"{row['name']} | label={row['label']} | {row.get('review_status', '')}",
         ).add_to(m)
+    folium.LayerControl().add_to(m)
     st_folium(m, width=None, height=480, returned_objects=[])
 
     pos_df = labels_df[labels_df["label"] == 1].copy()
